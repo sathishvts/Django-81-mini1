@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book List</title>
+</head>
+<body>
+    <h2>Books</h2>
+    {% for book in books %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <strong>Title:</strong> {{ book.title }}<br>
+            <strong>Price:</strong> ₹{{ book.price }}<br>
+            <strong>Author:</strong> {{ book.author.name }}<br>
+            <strong>Categories:</strong>
+            {% for category in book.categories.all %}
+                {{ category.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    {% endfor %}
+</body>
+</html>
